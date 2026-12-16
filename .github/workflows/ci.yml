@@ -31,6 +31,19 @@ jobs:
       run: cargo test --no-default-features --features change-detection
     - name: Build with all features
       run: cargo build --all-features
+  examples:
+    name: Examples
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo
+    steps:
+    - uses: actions/checkout@v4
+    - uses: dtolnay/rust-toolchain@1.99.1
+    - name: Build example
+      run: cargo build
+    - name: Check formatting
+      run: cargo fmt --all -- --check
   publish:
     name: Publish
     if: startsWith( github.ref, 'refs/tags/v' )

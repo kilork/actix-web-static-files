@@ -21,6 +21,24 @@ Dual-licensed under `MIT` or the [Unlicense](http://unlicense.org/).
 - Incompatible `static-files` API lines are part of the version/feature system: each supported line has its own Cargo feature (`static-files-02`, `static-files-03`, ...). Adding support for a new incompatible line is an additive feature; changing the default or removing a line requires a breaking crate version bump.
 - The reserved `static-files-actix-web` crate is a compatibility facade that re-exports this crate.
 
+## Runnable example
+
+This repository includes a self-contained [examples/demo](https://github.com/kilork/actix-web-static-files/tree/master/examples/demo) project using `build.rs`, embedded resources, and the `static-files-03` feature:
+
+```bash
+cd examples/demo
+cargo run
+```
+
+The server listens on `http://127.0.0.1:8080` (override with `BIND=127.0.0.1:3000`):
+
+```bash
+curl -i http://127.0.0.1:8080/           # embedded index.html
+curl -i http://127.0.0.1:8080/app.js     # embedded JavaScript
+curl -i http://127.0.0.1:8080/missing    # SPA fallback to index.html
+curl -i -X POST http://127.0.0.1:8080/   # 405 Method Not Allowed
+```
+
 ## Usage
 
 ### Use-case 1: Static resources folder
@@ -69,7 +87,7 @@ include!(concat!(env!("OUT_DIR"), "/generated.rs"));
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    let listen = std::env::var("LISTEN").unwrap_or_else(|_| "127.0.0.1:8081".into());
+    let listen = std::env::var("BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());
     let server = HttpServer::new(|| {
         let generated = generate();
         App::new().service(ResourceFiles::new("/", generated))
