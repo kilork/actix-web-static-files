@@ -57,10 +57,10 @@ Add to `Cargo.toml` dependencies related to `actix-web-static-files`:
 [dependencies]
 actix-web = "4"
 actix-web-static-files = { version = "4.1", features = ["static-files-03"] }
-static-files = "0.3.4"
+static-files = "0.3.5"
 
 [build-dependencies]
-static-files = "0.3.4"
+static-files = "0.3.5"
 
 [dev-dependencies]
 reqwest.workspace = true
