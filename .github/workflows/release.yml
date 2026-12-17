@@ -14,7 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@1.99.1
       - run: |
-          cargo publish --token ${CRATES_TOKEN}
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          if curl -fsS "https://crates.io/api/v1/crates/actix-web-static-files/${version}" >/dev/null; then
+            echo "actix-web-static-files ${version} is already published"
+          else
+            cargo publish --token ${CRATES_TOKEN}
+          fi
         env:
           CRATES_TOKEN: ${{ secrets.CRATES_TOKEN }}
   release:
