@@ -15,7 +15,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.99.1
       - run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          if curl -fsS "https://crates.io/api/v1/crates/actix-web-static-files/${version}" >/dev/null; then
+          if curl -fsS -H "User-Agent: actix-web-static-files-release-workflow" "https://crates.io/api/v1/crates/actix-web-static-files/${version}" >/dev/null; then
             echo "actix-web-static-files ${version} is already published"
           else
             cargo publish --token ${CRATES_TOKEN}
@@ -27,7 +27,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check existing release
+        id: check_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Create a Release
+        if: steps.check_release.outputs.exists == 'false'
         uses: elgohr/Github-Release-Action@v5
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
