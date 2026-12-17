@@ -7,7 +7,7 @@ Dual-licensed under `MIT` or the [Unlicense](http://unlicense.org/).
 ## Features
 
 - Embed static resources in single self-contained executable
-- Serve static resources in [`actix-web`](https://docs.rs/actix-web/4/actix_web/)
+- Serve static resources in [`actix-web`](https://crates.io/crates/actix-web)
 - Install dependencies with [npm](https://npmjs.org) package manager
 - Run custom `npm` run commands (such as [webpack](https://webpack.js.org/))
 - Support for npm-like package managers ([yarn](https://yarnpkg.com/))
@@ -15,11 +15,11 @@ Dual-licensed under `MIT` or the [Unlicense](http://unlicense.org/).
 
 ## Compatibility notes
 
-- [`actix-web-static-files`](https://docs.rs/actix-web-static-files/) is compatible with [`actix-web`](https://docs.rs/actix-web/4/actix_web/) version `4.x.y`. The crate major version tracks the [`actix-web`](https://docs.rs/actix-web/4/actix_web/) major version.
-- [`static-files`](https://docs.rs/static-files/0.2.5/static_files/) with version `0.2.x` is the legacy default (`static-files-02` feature).
-- [`static-files`](https://docs.rs/static-files/0.3.3/static_files/) with version `0.3.x` is recommended for new projects or when you want to use the latest features and improvements. It is enabled with feature `static-files-03`. Examples also reference `static-files` with version `0.3.x`.
+- [`actix-web-static-files`](https://crates.io/crates/actix-web-static-files) is compatible with [`actix-web`](https://crates.io/crates/actix-web) version `4.x.y`. The crate major version tracks the [`actix-web`](https://crates.io/crates/actix-web) major version.
+- [`static-files`](https://crates.io/crates/static-files) with version `0.2.x` is the legacy default (`static-files-02` feature).
+- [`static-files`](https://crates.io/crates/static-files) with version `0.3.x` is recommended for new projects or when you want to use the latest features and improvements. It is enabled with feature `static-files-03`. Examples also reference `static-files` with version `0.3.x`.
 - Incompatible `static-files` API lines are part of the version/feature system: each supported line has its own Cargo feature (`static-files-02`, `static-files-03`, ...). Adding support for a new incompatible line is an additive feature; changing the default or removing a line requires a breaking crate version bump.
-- The reserved [`static-files-actix-web`](https://docs.rs/static-files-actix-web/) crate is a compatibility facade that re-exports this crate.
+- The reserved [`static-files-actix-web`](https://crates.io/crates/static-files-actix-web) crate is a compatibility facade that re-exports this crate.
 
 ## Runnable example
 
@@ -57,10 +57,10 @@ Add to `Cargo.toml` dependencies related to `actix-web-static-files`:
 [dependencies]
 actix-web = "4"
 actix-web-static-files = { version = "4.1", features = ["static-files-03"] }
-static-files = "0.3.3"
+static-files = "0.3.4"
 
 [build-dependencies]
-static-files = "0.3.3"
+static-files = "0.3.4"
 
 [dev-dependencies]
 reqwest.workspace = true
