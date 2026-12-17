@@ -7,7 +7,7 @@ publish = false
 [dependencies]
 actix-web = "4"
 actix-web-static-files = { path = "../..", features = ["static-files-03"] }
-static-files = "0.3.1"
+static-files = "0.3.2"
 
 [build-dependencies]
-static-files = "0.3.1"
+static-files = "0.3.2"
